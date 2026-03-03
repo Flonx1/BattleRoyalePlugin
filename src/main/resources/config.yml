@@ -1,18 +1,98 @@
 lang: en
+game-settings:
+  min-players: 2
+  max-team-size: 2
 timers:
-  lobby-countdown: 300
-  freeze-time: 30
-  border-shrink-start: 600
-  border-shrink-duration: 300
-  restart-delay: 200
+  lobby-countdown: 60
+  freeze-time: 10
+  border-shrink-start: 300
+  border-shrink-duration: 180
+  restart-delay: 15
+  airdrop-interval: 180
+  compass-cooldown: 60
+victory:
+  animation-enabled: true
+  animation-duration: 200
+  dragon-speed: 0.5
+  circle-radius: 30
+  flight-height: 100
+  particles-enabled: true
+  sounds-enabled: true
 economy:
   kill-reward: 10
   win-reward: 100
+  achievement-reward: 50
 world:
-  name: arena_world
+  name-base: arena_world
   lobby-size: 50
+  lobby-min-y: 150
+  lobby-clearance: 8
+  lobby-height: 6
   arena-size: 1000
   final-size: 50
-
-# The time are written in seconds.
-# Supports English, German, Russian
+  safe-spawn:
+    enabled: true
+    max-attempts: 100
+    check-above: true
+    avoid-ice: true
+    avoid-water: true
+    avoid-lava: true
+    avoid-glass: true
+    avoid-dangerous: true
+kits:
+  enabled: true
+  random: true
+  warrior:
+    enabled: true
+    items:
+      sword: IRON_SWORD
+      sword-enchant: SHARPNESS:1
+      helmet: IRON_HELMET
+      chestplate: IRON_CHESTPLATE
+      leggings: IRON_LEGGINGS
+      boots: IRON_BOOTS
+      food: COOKED_BEEF:16
+  archer:
+    enabled: true
+    items:
+      sword: WOODEN_SWORD
+      bow: BOW
+      bow-enchant: POWER:1
+      arrows: ARROW:64
+      helmet: LEATHER_HELMET
+      chestplate: CHAINMAIL_CHESTPLATE
+      leggings: LEATHER_LEGGINGS
+      boots: LEATHER_BOOTS
+      food: COOKED_BEEF:16
+  tank:
+    enabled: true
+    items:
+      sword: STONE_SWORD
+      helmet: DIAMOND_HELMET
+      chestplate: DIAMOND_CHESTPLATE
+      leggings: IRON_LEGGINGS
+      boots: IRON_BOOTS
+      shield: SHIELD
+      food: COOKED_BEEF:16
+  assassin:
+    enabled: true
+    items:
+      sword: STONE_SWORD
+      sword-enchant: SHARPNESS:2
+      helmet: LEATHER_HELMET
+      chestplate: LEATHER_CHESTPLATE
+      leggings: LEATHER_LEGGINGS
+      boots: LEATHER_BOOTS
+      golden-apple: GOLDEN_APPLE:2
+      food: COOKED_BEEF:16
+  support:
+    enabled: true
+    items:
+      sword: STONE_SWORD
+      helmet: IRON_HELMET
+      chestplate: IRON_CHESTPLATE
+      leggings: IRON_LEGGINGS
+      boots: IRON_BOOTS
+      golden-apple: GOLDEN_APPLE:5
+      food: COOKED_BEEF:32
+      blocks: COBBLESTONE:64

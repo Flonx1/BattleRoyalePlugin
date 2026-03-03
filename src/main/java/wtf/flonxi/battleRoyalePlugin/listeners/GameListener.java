@@ -15,6 +15,8 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import wtf.flonxi.battleRoyalePlugin.BattleRoyalePlugin;
 import wtf.flonxi.battleRoyalePlugin.GameState;
 
+import java.util.UUID;
+
 public class GameListener implements Listener {
 
     private final BattleRoyalePlugin plugin;
@@ -28,8 +30,17 @@ public class GameListener implements Listener {
         Player player = event.getPlayer();
         World world = plugin.getGameManager().getGameWorld();
         
+        if (world == null) {
+            player.kickPlayer("Game world is not ready!");
+            return;
+        }
+        
         player.setGameMode(GameMode.ADVENTURE);
-        player.teleport(new Location(world, 0, 151, 0));
+        Location lobbySpawn = plugin.getGameManager().getLobbySpawnLocation();
+        if (lobbySpawn == null) {
+            lobbySpawn = new Location(world, 0.5, 151, 0.5);
+        }
+        player.teleport(lobbySpawn);
         player.getInventory().clear();
         player.setHealth(20);
         player.setFoodLevel(20);
@@ -43,9 +54,16 @@ public class GameListener implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         String msg = plugin.getConfigManager().getMessage("quit").replace("%player%", event.getPlayer().getName());
         event.setQuitMessage(msg);
+        
+        UUID uuid = event.getPlayer().getUniqueId();
+        
         if (plugin.getGameManager().getState() == GameState.PLAYING) {
             plugin.getServer().getScheduler().runTaskLater(plugin, () -> 
                 plugin.getGameManager().checkWin(), 1L);
+        } else if (plugin.getGameManager().getState() == GameState.LOBBY || 
+                   plugin.getGameManager().getState() == GameState.STARTING) {
+            plugin.getEconomyManager().reset(uuid);
+            plugin.getStatsManager().reset(uuid);
         }
     }
 
@@ -57,10 +75,17 @@ public class GameListener implements Listener {
         String msg = plugin.getConfigManager().getMessage("death").replace("%player%", victim.getName());
         event.setDeathMessage(msg);
 
+        plugin.getStatsManager().addDeath(victim.getUniqueId());
+
         if (killer != null && killer != victim) {
             int reward = plugin.getConfig().getInt("economy.kill-reward");
             plugin.getEconomyManager().addCoins(killer.getUniqueId(), reward);
             killer.sendMessage(plugin.getConfigManager().getMessage("kill-reward").replace("%amount%", String.valueOf(reward)));
+            
+            plugin.getStatsManager().addKill(killer.getUniqueId());
+            plugin.getStatsManager().addKillstreak(killer.getUniqueId());
+            plugin.getKillstreakManager().checkKillstreak(killer.getUniqueId());
+            plugin.getAchievementManager().checkAchievements(killer.getUniqueId());
         }
 
         victim.setGameMode(GameMode.SPECTATOR);
@@ -106,7 +131,11 @@ public class GameListener implements Listener {
             if (to == null) return;
 
             if (from.getX() != to.getX() || from.getZ() != to.getZ()) {
-                event.setTo(from);
+                Location newLoc = from.clone();
+                newLoc.setY(to.getY());
+                newLoc.setPitch(to.getPitch());
+                newLoc.setYaw(to.getYaw());
+                event.setTo(newLoc);
             }
         }
     }

@@ -19,4 +19,12 @@ public class EconomyManager {
     public void removeCoins(UUID uuid, int amount) {
         balances.put(uuid, Math.max(0, getBalance(uuid) - amount));
     }
+
+    public void reset(UUID uuid) {
+        balances.remove(uuid);
+    }
+
+    public void resetAll() {
+        balances.clear();
+    }
 }
