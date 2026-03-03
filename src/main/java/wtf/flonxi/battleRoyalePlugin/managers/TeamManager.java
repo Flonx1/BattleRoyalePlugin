@@ -69,4 +69,13 @@ public class TeamManager {
     public Map<String, List<UUID>> getTeams() {
         return teams;
     }
+
+    public void clearTeams() {
+        teams.clear();
+        playerTeamMap.clear();
+        
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            p.setPlayerListName(p.getName());
+        }
+    }
 }

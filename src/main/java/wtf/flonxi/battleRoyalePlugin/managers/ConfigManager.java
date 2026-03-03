@@ -32,4 +32,8 @@ public class ConfigManager {
         if (msg == null) return "Missing key: " + key;
         return ChatColor.translateAlternateColorCodes('&', msg);
     }
+
+    public void reload() {
+        loadLang();
+    }
 }

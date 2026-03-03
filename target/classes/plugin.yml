@@ -1,4 +1,10 @@
 name: BattleRoyalePlugin
-version: '1.0-SNAPSHOT'
+version: '2.0-SNAPSHOT'
 main: wtf.flonxi.battleRoyalePlugin.BattleRoyalePlugin
 api-version: '1.21'
+commands:
+  br:
+    description: Battle Royale main command
+    usage: /br <start|stop|stats|achievements|compass|reload>
+    aliases: [battleroyale, battleroyal]
+folia-supported: true
